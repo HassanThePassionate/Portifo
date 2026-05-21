@@ -1,0 +1,145 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Dark theme (default) */
+:root,
+[data-theme="dark"] {
+  --bg: 11 10 9;            /* ink */
+  --surface: 29 26 22;      /* ink-700 */
+  --elev: 21 19 15;         /* ink-800 */
+  --fg: 239 230 214;        /* bone */
+  --muted: 189 178 158;     /* dim bone */
+  --hairline: 239 230 214;  /* fg-based borders w/ alpha */
+  --accent: 201 160 99;     /* ember */
+  --inv-bg: 239 230 214;    /* bone (inverse panels) */
+  --inv-fg: 21 19 15;       /* ink (inverse text) */
+}
+
+[data-theme="light"] {
+  --bg: 244 237 222;        /* warm warm cream */
+  --surface: 232 222 203;   /* slightly deeper */
+  --elev: 219 207 184;
+  --fg: 21 19 15;           /* deep ink */
+  --muted: 71 64 54;
+  --hairline: 21 19 15;
+  --accent: 140 90 42;      /* ember-500, darker for contrast on light */
+  --inv-bg: 21 19 15;       /* ink (inverse panels) */
+  --inv-fg: 239 230 214;    /* bone */
+}
+
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+html,
+body {
+  background-color: rgb(var(--bg));
+  color: rgb(var(--fg));
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  transition: background-color 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scroll-behavior: auto; /* Handled by Lenis */
+}
+
+body {
+  overflow-x: hidden;
+}
+
+/* Only hide the native cursor when our custom cursor is mounted and the user has it enabled */
+body.has-custom-cursor,
+body.has-custom-cursor a,
+body.has-custom-cursor button,
+body.has-custom-cursor [role="button"],
+body.has-custom-cursor input,
+body.has-custom-cursor textarea,
+body.has-custom-cursor [data-cursor] {
+  cursor: none;
+}
+
+::selection {
+  background-color: rgb(var(--accent));
+  color: rgb(var(--bg));
+}
+
+/* Slim, warm scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background-color: rgb(var(--fg) / 0.18);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgb(var(--accent) / 0.5);
+}
+
+/* Focus styles for keyboard navigation */
+:focus-visible {
+  outline: 2px solid rgb(var(--accent));
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+@layer components {
+  .container-edge {
+    @apply mx-auto w-full max-w-[1480px] px-6 md:px-10 lg:px-16;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+  .hairline {
+    @apply h-px w-full;
+    background-color: rgb(var(--hairline) / 0.15);
+  }
+  .eyebrow {
+    @apply text-eyebrow uppercase font-mono;
+    color: rgb(var(--muted));
+  }
+}
+
+@layer utilities {
+  .text-stroke {
+    -webkit-text-stroke: 1px rgb(var(--fg) / 0.5);
+    color: transparent;
+  }
+}
+
+/* Reduce motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
